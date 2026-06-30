@@ -1,7 +1,7 @@
 #include "todolist.h"
 
 int main() {
-    ToDoList app;
-    app.run();
+    TaskManager manager;
+    manager.startApplication();
     return 0;
 }

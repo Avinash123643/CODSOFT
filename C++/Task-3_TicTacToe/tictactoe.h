@@ -1,20 +1,23 @@
-#ifndef TICTACTOE_H
-#define TICTACTOE_H
+#ifndef GAME_H
+#define GAME_H
 
 #include <vector>
+#include <string>
 
-class TicTacToe {
+class TicTacToeGame {
 private:
-    std::vector<char> board;
-    char currentPlayer;
+    std::vector<char> gameBoard;
+    char currentTurn;
+    int totalMoves;
 
-    void printBoard() const;
-    bool checkWin(char player) const;
-    bool isFull() const;
+    void showBoard() const;
+    bool hasWinner(char symbol) const;
+    bool isBoardFull() const;
+    std::string getWinnerMessage() const;
 
 public:
-    TicTacToe();
-    void playGame();
+    TicTacToeGame();
+    void startNewGame();
 };
 
 #endif

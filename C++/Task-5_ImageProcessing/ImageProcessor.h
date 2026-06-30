@@ -1,4 +1,3 @@
-// ImageProcessor.h
 #ifndef IMAGEPROCESSOR_H
 #define IMAGEPROCESSOR_H
 
@@ -7,38 +6,32 @@
 
 class ImageProcessor {
 private:
-    cv::Mat originalImage;
-    cv::Mat currentImage;
+    cv::Mat sourceImage;
+    cv::Mat workingImage;
+
+    void printImageInfo(const std::string& message) const;
 
 public:
-    // Constructor
     ImageProcessor();
-
-    // Load image
-    bool loadImage(const std::string& path);
-
-    // Basic operations
-    void displayImage(const std::string& windowName = "Image") const;
-    void resetToOriginal();
-
+    bool loadFromFile(const std::string& filepath);
+    void showImage(const std::string& title = "Preview") const;
+    
     // Filters
-    void toGrayscale();
-    void applyBlur(int kernelSize = 15);
-    void applySharpen();
-
-    // Color & Lighting adjustments
-    void adjustBrightnessContrast(double alpha = 1.0, int beta = 0);
-
-    // Geometric transformations
-    void resizeImage(int width, int height);
-    void cropImage(int x, int y, int width, int height);
-
-    // Save image
-    bool saveImage(const std::string& path) const;
-
-    // Get current image info
-    cv::Mat getCurrentImage() const;
-    bool isImageLoaded() const;
+    void convertToGray();
+    void applyGaussianBlur(int intensity = 11);
+    void applySharpening();
+    
+    // Adjustments
+    void adjustLighting(double contrast = 1.0, int brightness = 0);
+    
+    // Transformations
+    void resizeTo(int newWidth, int newHeight);
+    void cropRegion(int x, int y, int w, int h);
+    
+    bool saveToFile(const std::string& filepath) const;
+    void resetImage();
+    
+    bool isLoaded() const;
 };
 
 #endif

@@ -1,7 +1,7 @@
 #include "tictactoe.h"
 
 int main() {
-    TicTacToe game;
-    game.playGame();
+    TicTacToeGame game;
+    game.startNewGame();
     return 0;
 }

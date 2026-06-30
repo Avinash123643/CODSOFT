@@ -1,26 +1,29 @@
-#ifndef TODOLIST_H
-#define TODOLIST_H
+#ifndef TASKMANAGER_H
+#define TASKMANAGER_H
 
 #include <vector>
 #include <string>
 
-struct Task {
-    std::string description;
-    bool completed;
+struct UserTask {
+    std::string title;
+    bool isDone;
+    std::string createdDate;
 };
 
-class ToDoList {
+class TaskManager {
 private:
-    std::vector<Task> tasks;
+    std::vector<UserTask> allTasks;
 
-    void displayTasks() const;
+    void showAllTasks() const;
+    std::string getCurrentDate() const;
 
 public:
-    void addTask();
-    void viewTasks() const;
-    void markCompleted();
-    void removeTask();
-    void run();
+    TaskManager();
+    void addNewTask();
+    void showTasks() const;
+    void markTaskDone();
+    void deleteTask();
+    void startApplication();
 };
 
 #endif
